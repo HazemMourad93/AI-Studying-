@@ -324,20 +324,97 @@ html[data-theme="dark"] .planner-safety{background:#1e344d;color:#dce8f5}html[da
 @media(max-width:900px){.planner-rail{width:auto;position:sticky;top:0;bottom:auto;display:block;padding:10px 14px;overflow-x:auto;border-radius:0;z-index:60}.planner-logo,.planner-rail-caption,.planner-rail-foot{display:none}.planner-menu{flex-direction:row;gap:4px;min-width:max-content}.planner-menu .planner-nav-link{font-size:12px;padding:8px 10px}.planner-menu .planner-nav-link span{font-size:16px}main.wrap{margin-left:0;max-width:none;padding:16px}}
 @media(max-width:620px){.planner-dashboard .planner-hero{padding:24px;min-height:auto}.planner-hero-illustration{display:none}.planner-hero h2{font-size:29px}.planner-stat-grid{grid-template-columns:1fr 1fr;gap:9px}.planner-stat{padding:14px;min-height:145px}.planner-stat strong{font-size:25px}.planner-panel{padding:17px}.planner-panel-head{flex-wrap:wrap}.planner-days{gap:3px}.planner-day{padding:9px 3px;min-height:93px}.planner-day .planner-day-date{font-size:17px}.planner-day .planner-day-kind{font-size:9px}.planner-bottom-grid{grid-template-columns:1fr}.planner-topic-list b{display:none}main.wrap>.section:not(#forms-roadmap){padding:14px}}
 @media print{.planner-rail,.planner-timer,.planner-note-footer button{display:none!important}main.wrap{margin:0;padding:12px;max-width:none}.planner-hero{break-inside:avoid}.planner-stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-</style></head>
+</style><script id="study-pages-route-bootstrap">
+(function(){const file=window.location.pathname.split('/').pop()||'index.html';const match={"index.html":"dashboard","weekly-plan.html":"weekly-plan","learning-tracks.html":"learning-tracks","study-sessions.html":"study-sessions","quick-notes.html":"quick-notes","review-focus.html":"review-focus","forms-ai-qa.html":"forms-ai-qa","ct-ai-chapters.html":"ct-ai-chapters","resources.html":"resources"};const view=match[file]||'dashboard';document.documentElement.setAttribute('data-study-page',view);document.documentElement.classList.add('study-multipage');})();
+</script>
+<style id="study-pages-view-style">
+/* The sidebar links to distinct HTML documents. Every document renders one focused page;
+   original nodes stay in the DOM so original saved progress, course checkboxes and sync work unchanged. */
+html.study-multipage main.wrap > *{display:none!important}
+html.study-multipage main.wrap > .toolbar{display:flex!important}
+html.study-multipage[data-study-page="dashboard"] main.wrap > header,
+html.study-multipage[data-study-page="dashboard"] main.wrap > #planner-home,
+html.study-multipage[data-study-page="dashboard"] main.wrap > .summary,
+html.study-multipage[data-study-page="dashboard"] main.wrap > .section-progress-wrap,
+html.study-multipage[data-study-page="dashboard"] main.wrap > .original-progress-callout,
+html.study-multipage[data-study-page="dashboard"] main.wrap > .progress,
+html.study-multipage[data-study-page="dashboard"] main.wrap > #cloudSync{display:block!important}
+html.study-multipage[data-study-page="dashboard"] main.wrap > .summary{display:grid!important}
+html.study-multipage[data-study-page="dashboard"] main.wrap > .section-progress-wrap{display:flex!important}
+html.study-multipage[data-study-page="dashboard"] main.wrap > #planner-home{display:block!important}
+html.study-multipage[data-study-page="dashboard"] #planner-home > .planner-board-grid{display:none!important}
+html.study-multipage[data-study-page="dashboard"] #planner-home > .planner-safety{display:block!important}
+html.study-multipage[data-study-page="weekly-plan"] main.wrap > #planner-home,
+html.study-multipage[data-study-page="learning-tracks"] main.wrap > #planner-home,
+html.study-multipage[data-study-page="quick-notes"] main.wrap > #planner-home,
+html.study-multipage[data-study-page="review-focus"] main.wrap > #planner-home{display:block!important}
+html.study-multipage[data-study-page="weekly-plan"] #planner-home > *,
+html.study-multipage[data-study-page="learning-tracks"] #planner-home > *,
+html.study-multipage[data-study-page="quick-notes"] #planner-home > *,
+html.study-multipage[data-study-page="review-focus"] #planner-home > *{display:none!important}
+html.study-multipage[data-study-page="weekly-plan"] #planner-home > .planner-board-grid:not(.planner-bottom-grid),
+html.study-multipage[data-study-page="review-focus"] #planner-home > .planner-board-grid:not(.planner-bottom-grid),
+html.study-multipage[data-study-page="learning-tracks"] #planner-home > .planner-bottom-grid,
+html.study-multipage[data-study-page="quick-notes"] #planner-home > .planner-bottom-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+html.study-multipage[data-study-page="weekly-plan"] #planner-home .planner-board-grid > *,
+html.study-multipage[data-study-page="review-focus"] #planner-home .planner-board-grid > *,
+html.study-multipage[data-study-page="learning-tracks"] #planner-home .planner-bottom-grid > *,
+html.study-multipage[data-study-page="quick-notes"] #planner-home .planner-bottom-grid > *{display:none!important}
+html.study-multipage[data-study-page="weekly-plan"] #planner-home #planner-week,
+html.study-multipage[data-study-page="review-focus"] #planner-home #planner-review,
+html.study-multipage[data-study-page="learning-tracks"] #planner-home #planner-topics,
+html.study-multipage[data-study-page="quick-notes"] #planner-home #planner-notes{display:block!important;min-height:440px}
+html.study-multipage[data-study-page="study-sessions"] main.wrap > #calendar,
+html.study-multipage[data-study-page="study-sessions"] main.wrap > #section-sessions,
+html.study-multipage[data-study-page="study-sessions"] main.wrap > #agenda,
+html.study-multipage[data-study-page="study-sessions"] main.wrap > #pareto-timetable{display:block!important}
+html.study-multipage[data-study-page="forms-ai-qa"] main.wrap > #forms-roadmap{display:block!important}
+html.study-multipage[data-study-page="ct-ai-chapters"] main.wrap > #chapter-roadmap,
+html.study-multipage[data-study-page="ct-ai-chapters"] main.wrap > #chapters,
+html.study-multipage[data-study-page="ct-ai-chapters"] main.wrap > #ctai-chapter-summaries,
+html.study-multipage[data-study-page="ct-ai-chapters"] main.wrap > #mindmaps,
+html.study-multipage[data-study-page="ct-ai-chapters"] main.wrap > #chapter-pdfs,
+html.study-multipage[data-study-page="ct-ai-chapters"] main.wrap > #pareto-lab{display:block!important}
+html.study-multipage[data-study-page="resources"] main.wrap > #resources,
+html.study-multipage[data-study-page="resources"] main.wrap > #curated-resources,
+html.study-multipage[data-study-page="resources"] main.wrap > #tier-video-map{display:block!important}
+html.study-multipage main.wrap > .study-view-heading{display:none!important}
+html.study-multipage[data-study-page="weekly-plan"] main.wrap > [data-page-heading="weekly-plan"]{display:flex!important}
+html.study-multipage[data-study-page="learning-tracks"] main.wrap > [data-page-heading="learning-tracks"]{display:flex!important}
+html.study-multipage[data-study-page="study-sessions"] main.wrap > [data-page-heading="study-sessions"]{display:flex!important}
+html.study-multipage[data-study-page="quick-notes"] main.wrap > [data-page-heading="quick-notes"]{display:flex!important}
+html.study-multipage[data-study-page="review-focus"] main.wrap > [data-page-heading="review-focus"]{display:flex!important}
+html.study-multipage[data-study-page="forms-ai-qa"] main.wrap > [data-page-heading="forms-ai-qa"]{display:flex!important}
+html.study-multipage[data-study-page="ct-ai-chapters"] main.wrap > [data-page-heading="ct-ai-chapters"]{display:flex!important}
+html.study-multipage[data-study-page="resources"] main.wrap > [data-page-heading="resources"]{display:flex!important}
+.study-view-heading{align-items:center;justify-content:space-between;gap:18px;background:var(--paper);border:1px solid var(--line);padding:25px 27px;border-radius:20px;margin:16px 0 24px;box-shadow:0 5px 24px rgba(50,50,90,.035)}
+.study-view-eyebrow{display:block;font-size:11px;letter-spacing:.12em;color:var(--blue);font-weight:800;margin-bottom:5px}
+.study-view-heading h1{font-size:clamp(26px,3.6vw,38px);margin:0 0 6px;letter-spacing:-.03em}
+.study-view-heading p{font-size:14px;color:var(--muted);max-width:68ch;margin:0}
+.study-view-home{flex:none;text-decoration:none;background:var(--soft);color:var(--blue);border-radius:10px;font-size:13px;font-weight:750;padding:9px 13px}
+html.study-multipage .planner-nav-link.active{background:rgba(255,255,255,.22);font-weight:800;color:#fff}
+html.study-multipage[data-study-page="weekly-plan"] #planner-days{gap:10px}
+html.study-multipage[data-study-page="weekly-plan"] #planner-week{max-width:1060px;margin:auto}
+html.study-multipage[data-study-page="quick-notes"] #planner-notes,
+html.study-multipage[data-study-page="review-focus"] #planner-review{max-width:860px;margin:0 auto}
+html.study-multipage[data-study-page="learning-tracks"] #planner-topics{max-width:1100px;margin:0 auto}
+@media(max-width:680px){.study-view-heading{padding:18px;flex-direction:column;align-items:flex-start}.study-view-home{align-self:flex-start}}
+@media print{html.study-multipage .study-view-heading{break-inside:avoid}html.study-multipage main.wrap>.toolbar{display:none!important}}
+</style>
+</head>
 <body><aside class="planner-rail" aria-label="Study planner navigation">
  <a class="planner-logo" href="#planner-home"><span class="planner-logo-symbol">✦</span><span><strong>Study Studio</strong><small>THL · AI QA Workspace</small></span></a>
  <div class="planner-rail-caption">YOUR WORKSPACE</div>
  <nav class="planner-menu">
-  <a href="#planner-home" class="planner-nav-link" data-nav="planner-home"><span>▦</span> Dashboard</a>
-  <a href="#planner-week" class="planner-nav-link" data-nav="planner-week"><span>▣</span> Weekly plan</a>
-  <a href="#planner-topics" class="planner-nav-link" data-nav="planner-topics"><span>◈</span> Learning tracks</a>
-  <a href="#calendar" class="planner-nav-link" data-nav="calendar"><span>▤</span> 18 sessions</a>
-  <a href="#planner-notes" class="planner-nav-link" data-nav="planner-notes"><span>✎</span> Quick notes</a>
-  <a href="#planner-review" class="planner-nav-link" data-nav="planner-review"><span>✓</span> Review &amp; focus</a>
-  <a href="#forms-roadmap" class="planner-nav-link" data-nav="forms-roadmap"><span>✧</span> Forms AI QA</a>
-  <a href="#chapter-roadmap" class="planner-nav-link" data-nav="chapter-roadmap"><span>▥</span> CT-AI chapters</a>
-  <a href="#resources" class="planner-nav-link" data-nav="resources"><span>↗</span> All resources</a>
+  <a href="./index.html" class="planner-nav-link" data-nav="planner-home"><span>▦</span> Dashboard</a>
+  <a href="./weekly-plan.html" class="planner-nav-link" data-nav="planner-week"><span>▣</span> Weekly plan</a>
+  <a href="./learning-tracks.html" class="planner-nav-link" data-nav="planner-topics"><span>◈</span> Learning tracks</a>
+  <a href="./study-sessions.html" class="planner-nav-link" data-nav="calendar"><span>▤</span> 18 sessions</a>
+  <a href="./quick-notes.html" class="planner-nav-link" data-nav="planner-notes"><span>✎</span> Quick notes</a>
+  <a href="./review-focus.html" class="planner-nav-link" data-nav="planner-review"><span>✓</span> Review &amp; focus</a>
+  <a href="./forms-ai-qa.html" class="planner-nav-link" data-nav="forms-roadmap"><span>✧</span> Forms AI QA</a>
+  <a href="./ct-ai-chapters.html" class="planner-nav-link" data-nav="chapter-roadmap"><span>▥</span> CT-AI chapters</a>
+  <a href="./resources.html" class="planner-nav-link" data-nav="resources"><span>↗</span> All resources</a>
  </nav>
  <div class="planner-rail-foot"><span class="planner-rail-foot-icon">🎯</span><div><strong>1 January 2027</strong><small>Toolkit v1 · final review</small></div></div>
 </aside><main class="wrap">
@@ -346,6 +423,14 @@ html[data-theme="dark"] .planner-safety{background:#1e344d;color:#dce8f5}html[da
 <span class="pill">6 December 2026 – 1 January 2027 · Cairo</span><span class="pill">Kickoff: Sun 6 Dec · Study sessions: 8–31 Dec · Wrap-up: Fri 1 Jan</span><span class="pill">7 scientific chapters · 35 original study units</span><span class="pill">18 practical sessions · 66h incl. breaks</span>
 <div class="notice"><strong>Restored, not shortened:</strong> 35 original detailed units, all 7 syllabus mind maps, full scientific chapter notes, 10 Pareto mini-labs, bilingual PDF summaries and all 249 original progress IDs. New Udemy section checkboxes are separate. <strong>E2E §15 Pytest</strong> and <strong>ML A–Z §§1–3</strong> start immediately.</div>
 <div class="study-jump"><a class="btn primary" href="#chapter-roadmap">📘 Start with syllabus chapters</a><a class="btn" href="#calendar">📅 6 Dec – 1 Jan calendar</a><a class="btn" href="#section-sessions">🎓 Section assignments</a><a class="btn" href="#daynav">📚 35 original study units</a><a class="btn" href="#pareto-lab">⚡ 10 Pareto labs</a><a class="btn" href="#mindmaps">🧠 Mind maps</a><a class="btn" href="#chapter-pdfs">⬇ Syllabus PDFs</a></div><div style="margin:12px 0"><a class="btn" href="#forms-roadmap">🧩 THL Forms AI QA · Jan 1 closeout</a></div></header>
+<div class="study-view-heading" data-page-heading="weekly-plan"><div><span class="study-view-eyebrow">STUDY STUDIO / WEEKLY PLAN</span><h1>Weekly plan</h1><p>One week at a time. Review your actual study sessions without a wall of unrelated sections.</p></div><a class="study-view-home" href="./index.html">⌂ Dashboard</a></div>
+<div class="study-view-heading" data-page-heading="learning-tracks"><div><span class="study-view-eyebrow">STUDY STUDIO / LEARNING TRACKS</span><h1>Learning tracks</h1><p>A clear path through CT-AI, AI evaluation, MCP, agentic testing, and practical THL work.</p></div><a class="study-view-home" href="./index.html">⌂ Dashboard</a></div>
+<div class="study-view-heading" data-page-heading="study-sessions"><div><span class="study-view-eyebrow">STUDY STUDIO / 18 STUDY SESSIONS</span><h1>18 study sessions</h1><p>Your timetable, the complete session activities, and the assignments attached to each session.</p></div><a class="study-view-home" href="./index.html">⌂ Dashboard</a></div>
+<div class="study-view-heading" data-page-heading="quick-notes"><div><span class="study-view-eyebrow">STUDY STUDIO / QUICK NOTES</span><h1>Quick notes</h1><p>Capture a thought or QA finding. Notes stay in your browser unless you copy them elsewhere.</p></div><a class="study-view-home" href="./index.html">⌂ Dashboard</a></div>
+<div class="study-view-heading" data-page-heading="review-focus"><div><span class="study-view-eyebrow">STUDY STUDIO / REVIEW & FOCUS</span><h1>Review & focus</h1><p>A quiet space for your 25-minute timer and a single focused study objective.</p></div><a class="study-view-home" href="./index.html">⌂ Dashboard</a></div>
+<div class="study-view-heading" data-page-heading="forms-ai-qa"><div><span class="study-view-eyebrow">STUDY STUDIO / FORMS AI QA</span><h1>Forms AI QA</h1><p>Your integrated THL Forms QA roadmap, learning milestones, courses, and tracked practical tasks.</p></div><a class="study-view-home" href="./index.html">⌂ Dashboard</a></div>
+<div class="study-view-heading" data-page-heading="ct-ai-chapters"><div><span class="study-view-eyebrow">STUDY STUDIO / CT-AI CHAPTERS</span><h1>CT-AI chapters</h1><p>All seven CT-AI chapters, original 35 study units, mind maps, summaries, and practical labs.</p></div><a class="study-view-home" href="./index.html">⌂ Dashboard</a></div>
+<div class="study-view-heading" data-page-heading="resources"><div><span class="study-view-eyebrow">STUDY STUDIO / ALL RESOURCES</span><h1>All resources</h1><p>A dedicated library for reference links, curated videos, courses, and printable learning material.</p></div><a class="study-view-home" href="./index.html">⌂ Dashboard</a></div>
 <section class="planner-dashboard" id="planner-home" aria-label="Your study planner dashboard">
  <div class="planner-hero">
   <div class="planner-hero-copy"><span class="planner-eyebrow">YOUR DECEMBER LEARNING JOURNEY</span><h2>Make room for progress.<br><em>One real QA task at a time.</em></h2><p>We begin on <strong>Sunday, 6 December 2026</strong> and finish our first practical milestone on <strong>Friday, 1 January 2027</strong>. Learn a concept, test it in THL Forms, and keep the evidence.</p><div class="planner-hero-actions"><a class="planner-hero-btn" href="#planner-week">See this week's plan</a><a class="planner-hero-link" href="#forms-roadmap">Explore the QA roadmap ↗</a></div></div>
@@ -1014,5 +1099,47 @@ if(typeof MutationObserver!=='undefined'){
 const nav=[...document.querySelectorAll('.planner-nav-link')];
 nav.forEach(a=>a.addEventListener('click',()=>{nav.forEach(x=>x.classList.toggle('active',x===a))}));
 nav[0]?.classList.add('active');
+})();
+</script><script id="study-pages-links">
+(function(){
+  'use strict';
+  const pages={"dashboard":"index.html","weekly-plan":"weekly-plan.html","learning-tracks":"learning-tracks.html","study-sessions":"study-sessions.html","quick-notes":"quick-notes.html","review-focus":"review-focus.html","forms-ai-qa":"forms-ai-qa.html","ct-ai-chapters":"ct-ai-chapters.html","resources":"resources.html"};
+  const root=document.querySelector('main.wrap');
+  const current=document.documentElement.getAttribute('data-study-page')||'dashboard';
+  const zones={
+    'planner-home':'dashboard','planner-week':'weekly-plan','planner-topics':'learning-tracks',
+    'planner-notes':'quick-notes','planner-review':'review-focus','cloudSync':'dashboard',
+    'resources':'resources','curated-resources':'resources','tier-video-map':'resources',
+    'calendar':'study-sessions','section-sessions':'study-sessions','agenda':'study-sessions','pareto-timetable':'study-sessions',
+    'mindmaps':'ct-ai-chapters','pareto-lab':'ct-ai-chapters','ctai-chapter-summaries':'ct-ai-chapters',
+    'chapter-pdfs':'ct-ai-chapters','chapter-roadmap':'ct-ai-chapters','chapters':'ct-ai-chapters','forms-roadmap':'forms-ai-qa'
+  };
+  function owner(target){
+    if(!target)return null;
+    for(let n=target;n&&n!==root;n=n.parentElement){
+      if(n.id&&zones[n.id])return zones[n.id];
+      if(n.parentElement===root)return n.id&&zones[n.id]||null;
+    }
+    return null;
+  }
+  for(const a of document.querySelectorAll('a[href^="#"]')){
+    const id=decodeURIComponent(a.getAttribute('href').slice(1));
+    if(!id)continue;
+    const dest=owner(document.getElementById(id));
+    if(dest&&dest!==current) a.setAttribute('href','./'+pages[dest]+'#'+encodeURIComponent(id));
+  }
+  for(const nav of document.querySelectorAll('.planner-nav-link')){
+    const wanted=(nav.getAttribute('data-nav')||'');
+    const match={ 'planner-home':'dashboard','planner-week':'weekly-plan','planner-topics':'learning-tracks','calendar':'study-sessions','planner-notes':'quick-notes','planner-review':'review-focus','forms-roadmap':'forms-ai-qa','chapter-roadmap':'ct-ai-chapters','resources':'resources'};
+    nav.classList.toggle('active',match[wanted]===current);
+    if(match[wanted]===current)nav.setAttribute('aria-current','page');else nav.removeAttribute('aria-current');
+  }
+  // Preserve old external deep links such as /#session-03 and /#day4.
+  if(location.hash){
+    let id;
+    try{id=decodeURIComponent(location.hash.slice(1))}catch(e){id=''}
+    const dest=owner(document.getElementById(id));
+    if(dest&&dest!==current)location.replace('./'+pages[dest]+location.hash);
+  }
 })();
 </script></body></html>
